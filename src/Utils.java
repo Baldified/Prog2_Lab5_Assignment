@@ -10,7 +10,7 @@ public class Utils {
         for (int i = 0; i < arr.length && isMagic; i++) {
             int currentSumV = 0;
             int currentSumH = 0;
-            for  (int k = 0; k < arr.length && isMagic; k++) {
+            for (int k = 0; k < arr.length && isMagic; k++) {
                 currentSumH += arr[i][k];
                 currentSumV += arr[k][i];
             }
@@ -29,13 +29,30 @@ public class Utils {
         }
 
         for (int i = 0; i < arr.length && isMagic; i++) {   //00 11 22 02 11 20
-            diagonalR += arr[i][2-i];
+            diagonalR += arr[i][arr.length - 1 - i];
             diagonalL += arr[i][i];
 
         }
         System.out.println(diagonalL + " " + diagonalR);
-        System.out.println(isMagic);
 
         return isMagic;
+    }
+
+
+    static public int[][] magicSquareGen(int odd) {
+        int[][] ms = new int[odd][odd];
+        if (odd % 2 != 0) {
+            int y = odd - 1;
+            int x = (odd + 1) / 2 - 1;
+            ms[y][x] = 1;
+            for (int i = 1; i < Math.pow(odd, 2); i++) {
+                if (ms[(y + 1 + odd) % odd][(x + 1 + odd) % odd] == 0) {
+                    y = (y + 1 + odd) % odd;
+                    x = (x + 1 + odd) % odd;
+                } else y = (y - 1 + odd) % odd;
+                ms[y][x] = i + 1;
+            }
+        }
+        return ms;
     }
 }
