@@ -43,13 +43,15 @@ public class Utils {
         int[][] ms = new int[odd][odd];
         if (odd % 2 != 0) {
             int y = odd - 1;
-            int x = (odd + 1) / 2 - 1;
+            int x = odd / 2;
             ms[y][x] = 1;
             for (int i = 1; i < Math.pow(odd, 2); i++) {
-                if (ms[(y + 1 + odd) % odd][(x + 1 + odd) % odd] == 0) {
-                    y = (y + 1 + odd) % odd;
-                    x = (x + 1 + odd) % odd;
-                } else y = (y - 1 + odd) % odd;
+                int nextY = (y + 1) % odd;
+                int nextX = (x + 1) % odd;
+                if (ms[nextY][nextX] == 0) {
+                    y = nextY;
+                    x = nextX;
+                } else y = (y - 1) % odd;
                 ms[y][x] = i + 1;
             }
         }
